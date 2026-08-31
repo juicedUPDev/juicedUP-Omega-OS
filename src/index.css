@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bento-bg: #0A0C10;
+  --color-bento-panel: #161B22;
+  --color-bento-inner: #0D1117;
+  --color-bento-border: #30363D;
+  --color-bento-text: #E6EDF3;
+  --color-bento-muted: #8B949E;
+  --color-bento-blue: #3B82F6;
+  --color-bento-green: #238636;
+  --color-bento-purple: #8957E5;
+  --color-bento-yellow: #D29922;
+
+  --animate-pan-grid: pan-grid 20s linear infinite;
+  --animate-float-slow: float-slow 18s ease-in-out infinite alternate;
+  --animate-float-slower: float-slower 24s ease-in-out infinite alternate;
+
+  @keyframes pan-grid {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+  }
+  @keyframes float-slow {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(3%, 5%) scale(1.05); }
+    100% { transform: translate(-3%, -2%) scale(0.95); }
+  }
+  @keyframes float-slower {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-4%, -3%) scale(0.95); }
+    100% { transform: translate(2%, 5%) scale(1.05); }
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .bento-panel {
+    background-color: var(--color-bento-panel);
+    border: 1px solid var(--color-bento-border);
+    border-radius: 0.75rem;
+  }
+  .bento-inner {
+    background-color: var(--color-bento-inner);
+    border: 1px solid var(--color-bento-border);
+    border-radius: 0.5rem;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-bento-border);
+    border-radius: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-bento-muted);
+  }
+}
+
+body {
+  background-color: var(--color-bento-bg);
+  color: var(--color-bento-text);
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.markdown-body {
+  @apply text-bento-text leading-relaxed text-[13px] p-1;
+}
+.markdown-body h1 {
+  @apply text-xl font-bold tracking-tight text-bento-text mt-4 mb-4 pb-2 border-b border-bento-border uppercase;
+}
+.markdown-body h2 {
+  @apply text-xs font-bold text-bento-muted uppercase mt-8 mb-3 flex items-center gap-2 tracking-wider;
+}
+.markdown-body h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-bento-blue);
+  border-radius: 50%;
+}
+.markdown-body p {
+  @apply mb-4 text-[#8B949E];
+}
+.markdown-body ul {
+  @apply list-disc list-outside ml-4 mb-4 text-[#8B949E];
+}
+.markdown-body li {
+  @apply mb-1.5;
+}
+.markdown-body pre {
+  @apply bg-bento-inner border border-bento-border p-3 rounded-lg overflow-x-auto mb-4 text-[10px] font-mono text-[#A5D6FF];
+}
+.markdown-body code {
+  @apply text-bento-blue font-mono text-[11px] px-1 py-0.5 bg-bento-inner rounded border border-bento-border;
+}
+.markdown-body pre code {
+  @apply text-[#A5D6FF] bg-transparent border-none p-0 text-[10px];
+}
+.markdown-body table {
+  @apply w-full text-left border-collapse mb-6 text-[11px];
+}
+.markdown-body th {
+  @apply border-b border-bento-border py-2 text-bento-muted uppercase font-bold tracking-wider;
+}
+.markdown-body td {
+  @apply border-b border-[#21262D] py-3 text-[#E6EDF3];
+}

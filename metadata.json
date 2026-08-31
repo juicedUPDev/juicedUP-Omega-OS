@@ -1,0 +1,6 @@
+{
+  "name": "JUICED UP OS",
+  "description": "AI-Native Productivity Operating System",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
