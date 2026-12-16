@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Network, Boxes, Key } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import JuiceCube from './components/JuiceCube';
 import KnowledgeVault from './components/KnowledgeVault';
 import AgentMarketplace from './components/AgentMarketplace';
@@ -159,6 +160,7 @@ export default function App() {
           SYSTEM_LOC: ./juiced_up/core // v2.4.0
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
